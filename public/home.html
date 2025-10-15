@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Concert Manager - Home</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="home.css" />
+</head>
+<body>
+<header class="header">
+    <h1 class="web-name">Concert Manager</h1>
+    <div class="menu-wrapper">
+        <button class="menu-btn" id="menuBtn" aria-label="Menu">
+            <span class="menu-icon"></span>
+        </button>
+        <ul class="menu-dropdown" id="menuDropdown">
+            <li><a href="home.html">Home</a></li>
+            <li><a href="all_concerts.html">All Concert</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+    </div>
+</header>
+
+<main class="main-content">
+    <div class="center">
+        <img src="logo.png" alt="My Logo" class="logo">
+        <h2 id="page-title">Welcome to concert management system.</h2>
+
+        <!-- Dashboard Summary -->
+        <section class="summary">
+            <div class="summary-card">
+                <h3>Total Tickets Sold</h3>
+                <p id="totalTickets">0</p>
+            </div>
+            <div class="summary-card">
+                <h3>Total Revenue</h3>
+                <p id="totalRevenue">0 ฿</p>
+            </div>
+        </section>
+
+        <!-- Concerts Detail -->
+        <section class="concert-list" id="concertList">
+            <!-- Concert items will be injected by JS -->
+        </section>
+    </div>
+</main>
+
+<!-- Floating Add Concert Button -->
+<button class="plus-btn" id="plusBtn" aria-label="Add concert">+</button>
+
+<!-- Modal (multi-step for creating concert) -->
+<div class="modal" id="modal" aria-hidden="true">
+    <div class="modal-card">
+        <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+
+        <h2 id="modalTitle">Add new concert</h2>
+
+        <!-- Step 1: Concert Name -->
+        <div id="step1" class="step">
+            <label>
+                Concert name
+                <input type="text" id="concertName" placeholder="Enter concert name" />
+            </label>
+            <div class="actions">
+                <button id="s1Next">Next</button>
+            </div>
+        </div>
+
+        <!-- Step 2: Dates & Rounds -->
+        <div id="step2" class="step hidden">
+            <label>Start Date
+                <input type="date" id="startDate" />
+            </label>
+            <label>End Date
+                <input type="date" id="endDate" />
+            </label>
+            <label>Start Time
+                <input type="time" id="startTime" />
+            </label>
+            <label>End Time
+                <input type="time" id="endTime" />
+            </label>
+
+            <button id="generateRoundsBtn" class="small">Generate Rounds</button>
+
+            <h4 style="margin-top:10px;">Generated Rounds:</h4>
+            <div id="roundList"></div>
+
+            <div class="actions">
+                <button id="s2Back" class="small">Back</button>
+                <button id="s2Next">Next</button>
+            </div>
+        </div>
+
+        <!-- Step 3: Venue -->
+        <div id="step3" class="step hidden">
+            <label>
+                Venue
+                <select id="venueSelect">
+                    <option value="">Loading venues...</option>
+                </select>
+            </label>
+
+            <label>
+                Seats
+                <input type="number" id="seatCount" readonly />
+            </label>
+
+            <div class="actions">
+                <button id="s3Back" class="small">Back</button>
+                <button id="s3Next">Next</button>
+            </div>
+        </div>
+
+        <!-- Step 4: Ticket Zones -->
+        <div id="step4" class="step hidden">
+            <h3>Set Ticket Zones & Prices</h3>
+            <div id="step4VenueInfo" style="margin-bottom: 10px; font-weight: bold;"></div>
+
+            <div class="zone-row">
+                <label>
+                    Standing Zone Price:
+                    <input type="number" id="standingPrice" placeholder="Price for standing zone" />
+                </label>
+            </div>
+
+            <div class="zone-row">
+                <label>
+                    Sitting Zone Price:
+                    <input type="number" id="sittingPrice" placeholder="Price for sitting zone" />
+                </label>
+            </div>
+
+            <div class="zone-row">
+                <label>
+                    VIP Zone Price:
+                    <input type="number" id="vipPrice" placeholder="Price for VIP zone" />
+                </label>
+            </div>
+
+            <div class="actions">
+                <button id="s4Back" class="small">Back</button>
+                <button id="s4Next">Next</button>
+            </div>
+        </div>
+
+        <!-- Step 5: Ticket Selling Dates -->
+        <div id="step5" class="step hidden">
+            <h3>Set Ticket Selling Dates</h3>
+
+            <label>
+                Start Selling:
+                <input type="date" id="sellStart" />
+            </label>
+            <label>
+                End Selling:
+                <input type="date" id="sellEnd" />
+            </label>
+
+            <div class="actions">
+                <button id="s5Back" class="small">Back</button>
+                <button id="submitBtn">Create Concert</button>
+            </div>
+        </div>
+
+        <!-- Success -->
+        <div id="success" class="step hidden">
+            <p id="successMsg">Concert created!</p>
+            <div class="actions">
+                <button id="doneBtn">Done</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Success Popup -->
+<div id="successPopup">Concert created successfully!</div>
+
+<script src="script.js"></script>
+</body>
+</html>

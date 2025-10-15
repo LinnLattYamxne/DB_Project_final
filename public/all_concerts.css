@@ -1,0 +1,315 @@
+* { box-sizing: border-box;
+    margin: 0;
+    padding: 0; }
+body {
+    font-family: 'Montserrat', sans-serif;
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url("bg1.jpg") no-repeat center center fixed;
+    background-size: cover;
+    background-color: rgba(0,0,0,0.1);
+    background-blend-mode: lighten;
+    color: #fff;
+    min-height: 100vh; }
+
+/* Header */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 60px;
+    background: radial-gradient(circle, rgba(114,9,183,0.8), rgba(157,78,221,0.8));
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    z-index: 20;
+}
+.web-name {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: #ff7900;
+    letter-spacing: 1px;
+}
+
+/* Menu button (hamburger) */
+.menu-btn {
+    width: 36px;
+    height: 28px;
+    position: relative;
+    cursor: pointer;
+    background: transparent;
+    border: none;
+}
+.menu-icon,
+.menu-icon::before,
+.menu-icon::after {
+    content: "";
+    display: block;
+    background: #ff7900;
+    height: 3px;
+    width: 100%;
+    border-radius: 2px;
+    position: absolute;
+    left: 0;
+    transition: all 0.3s ease;
+}
+.menu-btn:hover .menu-icon,
+.menu-btn:hover .menu-icon::before,
+.menu-btn:hover .menu-icon::after {
+    transform: scale(1.1);
+}
+.menu-wrapper {
+    position: relative;
+    display: inline-block;
+}
+.menu-dropdown {
+    position: absolute;
+    top: 100%; /* ลอยลงจากปุ่ม */
+    right: 0;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    list-style: none;
+    padding: 8px 0;
+    margin: 0;
+    display: none; /* ซ่อนไว้ก่อน */
+    min-width: 150px;
+    z-index: 50;
+}
+
+.menu-dropdown li {
+    padding: 8px 16px;
+}
+
+.menu-dropdown li a {
+    text-decoration: none;
+    color: #3c096c;
+    font-weight: 600;
+    display: block;
+}
+
+.menu-dropdown li:hover {
+    transform: scale(1.05);
+    background: #f3f3f3;
+}
+
+.menu-icon {
+    top: 50%;
+    transform: translateY(-50%);
+}
+.menu-icon::before {
+    top: -10px;
+}
+.menu-icon::after {
+    top: 10px;
+}
+
+/* Title */
+.page-title {
+    font-family: 'Montserrat', sans-serif;
+    text-align: center;
+    margin: 100px 0 50px;
+    font-size: 20px;
+    font-weight: 800;
+    color: #ff00c1;
+    /*-webkit-text-stroke: 1px #ffffff;*/
+    text-shadow:
+            -1px -1px 0 #ffffff,
+            1px -1px 0 #ffffff,
+            -1px  1px 0 #ffffff,
+            1px  1px 0 #ffffff,
+            4px 4px 6px rgba(255, 255, 255, 0.8);
+}
+/*.page-title h1::after {*/
+/*    content: "";*/
+/*    display: block;*/
+/*    margin: 8px auto 0;*/
+/*    width: 60px;*/
+/*    height: 4px;*/
+/*    border-radius: 2px;*/
+/*    background: linear-gradient(90deg, #FFA4A4, #FFBDBD); !* ฟ้า → ชมพูพาสเทล *!*/
+/*}*/
+
+/* Main content */
+.main-content {
+    padding: 0 20px 40px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* Concert Card */
+.concert-card {
+    background: #F5F5F0;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    /*border: 2px solid #A7AAE1;*/
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.concert-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+}
+
+.concert-info h3 {
+    margin: 0 0 8px 0;
+    color: #3c096c;
+}
+.concert-info p {
+    margin: 4px 0;
+    color: #666;
+}
+
+.card-actions button {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    background: #ff7900;
+    color: #FCF9EA;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+.card-actions button:hover {
+    background:#dfe8fa;
+    color: #444;
+    transform: scale(1.05);
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+.modal[aria-hidden="false"] {
+    display: flex;
+}
+#modalTitle {
+    color: #3a0ca3;
+}
+.modal-card {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 28px;
+    width: 90%;
+    max-width: 600px;
+    max-height: 90%;
+    overflow-y: auto;
+    position: relative;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    /*border: 2px solid #a1c4fd; !* ฟ้าอ่อน *!*/
+    animation: popIn 0.3s ease;
+}
+@keyframes popIn {
+    from { transform: scale(0.9); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.modal-close {
+    position: absolute;
+    right: 15px;
+    top: 10px;
+    border: none;
+    background: transparent;
+    font-size: 28px;
+    cursor: pointer;
+    color: #888;
+    transition: color 0.2s ease;
+}
+.modal-close:hover {
+    color: #ff6b81; /* ชมพูพาสเทล */
+}
+h3 {
+    color: #3a0ca3;
+    margin-top: 20px;
+}
+label {
+    display: block;
+    margin-top: 14px;
+    font-weight: 500;
+    color: #3c096c;
+}
+input, select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    margin-top: 6px;
+    font-size: 14px;
+    background: #fdfbfb;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+input:focus, select:focus {
+    border-color: #a1c4fd;
+    box-shadow: 0 0 6px rgba(161, 196, 253, 0.6);
+    outline: none;
+}
+
+.rounds-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    font-size: 14px;
+}
+.rounds-table th {
+    background: #fcefee;
+    font-weight: 600;
+    color: #444;
+}
+.rounds-table th, .rounds-table td {
+    border: 1px solid #ddd;
+    padding: 8px 10px;
+    text-align: left;
+}
+
+
+.actions {
+    margin-top: 24px;
+    display: flex;
+    justify-content: space-between;
+}
+/* ปุ่ม Save และ Delete ให้หน้าตาไปทางเดียวกัน */
+.actions button,
+.rounds-table button {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+/* ปุ่ม Delete + Remove Round */
+button.danger,
+.rounds-table button.remove-round {
+    background: #CD5656; /* แดงพาสเทล */
+    color: #fff;
+}
+button.danger:hover,
+.rounds-table button.remove-round:hover {
+    background:#dfe8fa;
+    color: #444;
+    transform: scale(1.05);
+}
+
+/* ปุ่ม Save Changes */
+#saveChangesBtn {
+    background: #4895ef;
+    color: #fff;
+}
+#saveChangesBtn:hover {
+    background:#dfe8fa;
+    color: #444;
+    transform: scale(1.05);
+}

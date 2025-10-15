@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>All Concerts</title>
+  <link rel="stylesheet" href="all_concerts.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="header">
+  <h1 class="web-name">Concert Manager</h1>
+  <div class="menu-wrapper">
+    <button class="menu-btn" id="menuBtn" aria-label="Menu">
+      <span class="menu-icon"></span>
+    </button>
+    <ul class="menu-dropdown" id="menuDropdown">
+      <li><a href="home.html">Home</a></li>
+      <li><a href="all_concerts.html">All Concert</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+    </ul>
+  </div>
+</header>
+<!-- Page title -->
+<div class="page-title">
+  <h2>All Concerts List</h2>
+</div>
+
+<main class="main-content">
+  <div id="concertList" class="concert-list"></div>
+</main>
+
+<!-- Edit Modal -->
+<div class="modal" id="editModal" aria-hidden="true">
+  <div class="modal-card">
+    <button class="modal-close" id="editClose">&times;</button>
+    <h2 id="modalTitle">Edit Concert</h2>
+
+    <label>Concert Name
+      <input type="text" id="editName">
+    </label>
+
+    <label>Venue
+      <select id="editVenue"></select>
+    </label>
+
+    <div class="zone-section">
+      <h3>Ticket Zones & Prices</h3>
+      <label>Standing Price: <input type="number" id="editStanding"></label>
+      <label>Sitting Price: <input type="number" id="editSitting"></label>
+      <label>VIP Price: <input type="number" id="editVIP"></label>
+    </div>
+
+    <div class="rounds-section">
+      <h3>Rounds</h3>
+      <table id="editRounds" class="rounds-table">
+        <thead>
+        <tr><th>Date</th><th>Action</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+<!--      <button id="addRoundBtn">Add Round</button>-->
+    </div>
+
+    <div class="selling-section">
+      <h3>Selling Dates</h3>
+      <label>Start Selling: <input type="date" id="editSellStart"></label>
+      <label>End Selling: <input type="date" id="editSellEnd"></label>
+<!--      <label>Round Time: <input type="time" id="editRoundTime"></label>-->
+<!--      <label>Round End Time: <input type="time" id="editRoundEndTime"></label>-->
+    </div>
+
+    <div class="actions">
+      <button id="deleteConcertBtn" class="danger">Delete Concert</button>
+      <button id="saveChangesBtn">Save Changes</button>
+    </div>
+  </div>
+</div>
+
+<script src="all_concerts.js"></script>
+</body>
+</html>

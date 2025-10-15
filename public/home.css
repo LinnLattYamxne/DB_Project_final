@@ -1,0 +1,351 @@
+/* Basic reset */
+* { box-sizing: border-box;
+    margin: 0;
+    padding: 0; }
+body {
+    font-family: 'Montserrat', sans-serif;
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url("bg1.jpg") no-repeat center center fixed;
+    background-size: cover;
+    background-color: rgba(0,0,0,0.1);
+    background-blend-mode: lighten;
+    color: #fff;
+    min-height: 100vh; }
+
+/* Header */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 60px;
+    background: radial-gradient(circle, rgba(114,9,183,0.8), rgba(157,78,221,0.8));
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    z-index: 20;
+}
+.web-name {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: #ff7900;
+    letter-spacing: 1px;
+}
+
+/* Menu button (hamburger) */
+.menu-btn {
+    width: 36px;
+    height: 28px;
+    position: relative;
+    cursor: pointer;
+    background: transparent;
+    border: none;
+}
+
+.menu-icon,
+.menu-icon::before,
+.menu-icon::after {
+    content: "";
+    display: block;
+    background: #ff7900;
+    height: 3px;
+    width: 100%;
+    border-radius: 2px;
+    position: absolute;
+    left: 0;
+    transition: all 0.3s ease;
+}
+.menu-icon {
+    top: 50%;
+    transform: translateY(-50%);
+}
+.menu-icon::before {
+    top: -10px;
+}
+.menu-icon::after {
+    top: 10px;
+}
+
+.menu-btn:hover .menu-icon,
+.menu-btn:hover .menu-icon::before,
+.menu-btn:hover .menu-icon::after {
+    transform: scale(1.1);
+}
+.menu-wrapper {
+    position: relative;
+    display: inline-block;
+}
+.menu-dropdown {
+    position: absolute;
+    top: 100%; /* ลอยลงจากปุ่ม */
+    right: 0;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    list-style: none;
+    padding: 8px 0;
+    margin: 0;
+    display: none; /* ซ่อนไว้ก่อน */
+    min-width: 150px;
+    z-index: 50;
+}
+
+.menu-dropdown li {
+    padding: 8px 16px;
+}
+
+.menu-dropdown li a {
+    text-decoration: none;
+    color: #3c096c;
+    font-weight: 600;
+    display: block;
+}
+
+.menu-dropdown li:hover {
+    transform: scale(1.05);
+    background: #f3f3f3;
+}
+
+
+.logo {
+    height: 400px;
+    width: auto;
+}
+/* Title */
+#page-title {
+    font-family: 'Montserrat', sans-serif;
+    text-align: center;
+    margin: 0px 0 50px;
+    font-size: 30px;
+    font-weight: 800;
+    color: #ff00c1;
+    /*-webkit-text-stroke: 1px #ffffff;*/
+    text-shadow:
+            -1px -1px 0 #ffffff,
+            1px -1px 0 #ffffff,
+            -1px  1px 0 #ffffff,
+            1px  1px 0 #ffffff,
+            4px 4px 6px rgba(255, 255, 255, 0.8);
+}
+
+
+/* Main */
+.main-content { padding-top: 90px;
+    text-align:center; }
+.center { max-width: 740px;
+    margin: 40px auto; }
+/* Dashboard summary */
+.summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin: 20px 0 50px;
+}
+.summary-card {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    text-align: center;
+}
+.summary-card h3 {
+    font-size: 1rem;
+    margin-bottom: 8px;
+    color: #3c096c;
+}
+.summary-card p {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #ff7900;
+}
+
+/* Concert list */
+.concert-list {
+    margin-top: 30px;
+    display: grid;
+    gap: 16px;
+}
+#concert-name {
+    color: #3c096c;
+}
+.concert-item {
+    background: white;
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+.concert-item h4 {
+    margin-bottom: 8px;
+    color: #222;
+}
+.concert-stats {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+.stat-box {
+    flex: 1;
+    min-width: 120px;
+    background: #f6f7fb;
+    border-radius: 8px;
+    padding: 10px;
+    text-align: center;
+    color: #3c096c;
+}
+.stat-box p {
+    font-size: 1rem;
+    font-weight: bold;
+    margin-top: 4px;
+    color: #f72585;
+}
+
+/* Floating plus */
+.plus-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 64px;
+    height:64px;
+    border-radius: 50%;
+    background: #ff7900;
+    color: white;
+    font-size: 36px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+    z-index: 30;
+}
+.plus-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 10px 24px rgba(0,0,0,0.25);
+}
+
+/* Modal */
+.modal { display: none;
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.4);
+    align-items:center;
+    justify-content:center;
+    z-index: 50;
+    padding: 20px;
+    overflow: auto;
+}
+
+.modal[aria-hidden="false"] {
+    display: flex; }
+#modalTitle {
+    color: #3a0ca3;
+}
+h4, h3 {
+    color: #3c096c;
+}
+.modal-card {
+    background: #fff;
+    width: 100%;
+    max-width: 520px;
+    border-radius: 12px;
+    padding: 20px;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modal-close { position: absolute;
+    right: 14px;
+    top: 10px;
+    border:none;
+    background:none;
+    font-size:20px;
+    cursor:pointer; }
+
+/* Steps */
+.step { margin-top: 8px; }
+.hidden { display: none; }
+label { display: block;
+    margin-bottom: 12px;
+    font-weight: 600;
+    color: #3c096c;
+}
+input[type="text"], input[type="date"], input[type="time"], select, input[type="number"] {
+    width: 100%;
+    padding: 10px 12px;
+    margin-top: 6px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 14px;
+}
+#step4VenueInfo {
+    color: #3c096c;
+}
+.venue-name, .seat-count {
+    color: #b5179e;
+}
+.actions { display:flex;
+    gap:8px;
+    justify-content:flex-end;
+    margin-top: 12px; }
+button { padding: 8px 14px;
+    border-radius:6px;
+    border:none;
+    cursor:pointer;
+    background:#4895ef;
+    color:white; }
+button:hover {
+    background:#dfe8fa;
+    color: #444;
+}
+button.small { padding: 6px 10px;
+    background:#ef7a85;
+    color:white; }
+button.small:hover {
+    background:#dfe8fa;
+    color: #444;
+}
+button:disabled { opacity: 0.6;
+    cursor: not-allowed; }
+
+/* Round list items */
+.round-item { border: 1px solid #eee;
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    display:flex;
+    gap:8px;
+    align-items:center; }
+.round-item input { flex: 1; }
+#roundList {
+    color: #444444;
+}
+
+#generateRoundsBtn {
+    background: #ff9e00;
+    color: white;
+}
+#generateRoundsBtn:hover {
+    background: #dfe8fa;
+    color: #444;
+}
+/* success */
+#successMsg { font-weight:700;
+    text-align:center;
+    padding: 10px; }
+
+#successPopup {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background-color: #4BB543; /* green success */
+    color: white;
+    padding: 12px 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    display: none; /* hidden by default */
+    z-index: 9999;
+    font-weight: bold;
+}
+
